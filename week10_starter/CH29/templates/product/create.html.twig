@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}create product page{% endblock %}
+
+{% block body %}
+    <h1>Create NEW Product page</h1>
+    {% if error is not empty %}
+    <div class="form-control is-invalid">
+        <ul>
+                {% for err in error %}
+                <li>{{ err }}</li>
+                {% endfor %}
+            
+        </ul>
+    </div>
+    <br>
+    {% endif %}
+
+    <form method="POST" action="/?action=processCreate">
+    <p>
+        Description:
+        <input name="description" value={{ description }}>
+    </p>
+    <p>
+        Price:
+        <input name="price" type="number" min="0" step="0.01" value= {{ price }}>
+    </p>
+    <input type="submit" class="btn btn-primary">
+</form>
+{% endblock %}

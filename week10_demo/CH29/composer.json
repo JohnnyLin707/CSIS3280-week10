@@ -1,0 +1,10 @@
+{
+    "autoload":{
+        "psr-4":{
+            "CSIS3280\\":"src"
+        }
+    },
+    "require": {
+        "twig/twig": "^3.31"
+    }
+}

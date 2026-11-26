@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSIS3280 Week 10 · 填空练习（带老师答案与自动批改）</title>
+<style>
+  :root{
+    --bg:#f3f6fb;
+    --paper:#fff;
+    --ink:#172233;
+    --muted:#617085;
+    --line:#e3eaf3;
+    --navy:#14243b;
+    --accent:#0e9f9b;
+    --blue:#2f6fed;
+    --code:#111a29;
+    --code-ink:#dbe7f6;
+    --ok:#0f9d73;
+    --bad:#d8534f;
+    --shadow:0 10px 28px rgba(20,36,59,.08);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif;line-height:1.7}
+  .hero{background:linear-gradient(135deg,#14243b,#21406b);color:#fff;padding:42px 22px 36px}
+  .hero-inner{max-width:1080px;margin:auto}
+  .kicker{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:#8de0d9;font-weight:700}
+  h1{margin:8px 0 8px;font-size:clamp(1.7rem,3.6vw,2.5rem)}
+  .hero p{color:#c9d8ea;margin:6px 0}
+  .hero a{color:#9fe4df}
+  .progress-wrap{max-width:1080px;margin:22px auto 0;background:rgba(255,255,255,.12);border-radius:999px;height:12px;overflow:hidden}
+  #bar{height:100%;width:0;background:linear-gradient(90deg,#22d3a7,#4f8cff);transition:width .35s}
+  .progress-text{font-size:.88rem;color:#dce8f6;margin-top:8px}
+  .toolbar{max-width:1080px;margin:22px auto 0;padding:0 22px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  button{font-family:inherit;cursor:pointer;border-radius:9px;border:1px solid transparent;font-size:.88rem;padding:8px 14px}
+  .primary{background:var(--blue);color:#fff}
+  .primary:hover{background:#255ed4}
+  .ghost{background:#fff;color:var(--navy);border-color:var(--line)}
+  .ghost:hover{border-color:var(--blue);color:var(--blue)}
+  .danger{background:#fff;color:var(--bad);border-color:#f3c9c7}
+  .jump{max-width:1080px;margin:0 auto;padding:0 22px;display:flex;flex-wrap:wrap;gap:8px}
+  .jump a{font-size:.82rem;text-decoration:none;color:var(--navy);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 11px}
+  .jump a:hover{border-color:var(--accent);color:var(--accent)}
+  main{max-width:1080px;margin:24px auto 60px;padding:0 22px}
+  .q-card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:24px 26px;margin-bottom:22px;box-shadow:var(--shadow)}
+  .q-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+  .q-num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--blue));color:#fff;font-weight:700;font-size:.9rem;margin-right:10px}
+  .q-head h2{display:inline;margin:0;font-size:1.16rem;color:var(--navy)}
+  .q-file{font-size:.82rem;color:var(--muted);margin:6px 0 0 40px;font-family:Consolas,monospace;word-break:break-all}
+  .q-badge{white-space:nowrap;font-size:.8rem;border-radius:999px;padding:5px 11px;background:#f1f5f9;color:var(--muted);border:1px solid var(--line)}
+  .q-badge.right{background:#e8f9f2;color:var(--ok);border-color:#a7e6cf;font-weight:700}
+  .q-badge.wrong{background:#fff0ef;color:var(--bad);border-color:#f3c9c7}
+  .q-hint{color:var(--muted);font-size:.92rem;margin:14px 0 10px}
+  .code-shell{border-radius:12px;overflow:hidden;background:var(--code);border:1px solid #24344b}
+  .code-top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 14px;background:#1b2a3f;color:#9fb3cc;font-size:.78rem;border-bottom:1px solid #24344b}
+  .code-top button{background:#2a405d;color:#dce9f8;border:0;padding:3px 9px;font-size:.75rem;border-radius:6px}
+  .code-top button:hover{background:var(--blue)}
+  pre{margin:0;padding:16px;overflow-x:auto;color:var(--code-ink);font-family:"Cascadia Code",Consolas,monospace;font-size:.86rem;line-height:1.75}
+  .blank{display:inline-block;min-width:90px;max-width:340px;width:auto;background:#23344c;color:#ffe9a8;border:1px dashed #5f7da3;border-radius:5px;padding:2px 7px;font:inherit;font-size:.85rem;outline:none}
+  .blank:focus{border-color:#ffd166;box-shadow:0 0 0 2px rgba(255,209,102,.22)}
+  .blank.ok{border-color:#3ddc97;color:#9ff0cb;background:#1c3a34}
+  .blank.no{border-color:#ff817c;color:#ffb4b1;background:#3a2428}
+  .check-slot{display:flex;align-items:center;gap:8px;padding:10px 14px;border-top:1px solid #24344b;background:#16233a;color:#8fa4bd;font-size:.85rem;min-height:42px}
+  .check-slot .mark{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#2b3d57;color:#c9d8ea;font-weight:700;font-size:.85rem}
+  .check-slot.right{background:#12352e;color:#9ff0cb}
+  .check-slot.right .mark{background:var(--ok);color:#fff}
+  .check-slot.wrong{background:#372225;color:#ffb4b1}
+  .check-slot.wrong .mark{background:var(--bad);color:#fff}
+  .answer-box{margin-top:12px;border-radius:12px;border:1px solid #cfe3ff;background:#f5f9ff;overflow:hidden}
+  .answer-box .code-top{background:#e6f0ff;color:#31527f;border-bottom-color:#cfe3ff}
+  .answer-box .code-top button{background:#d6e7ff;color:#204a86}
+  .answer-box pre{color:#17324f;background:transparent}
+  .ans{background:#dcfce7;color:#166534;border-radius:4px;padding:1px 5px;font-weight:700}
+  .q-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+  .feedback{font-size:.88rem;margin:10px 0 0;color:var(--muted)}
+  .feedback.right{color:var(--ok);font-weight:600}
+  .feedback.wrong{color:var(--bad)}
+  .done{background:linear-gradient(135deg,#e8f9f2,#eef4ff);border:1px solid #a7e6cf;color:#0b6b52;padding:14px 18px;border-radius:14px;margin-bottom:22px;font-weight:700;display:none}
+  .done.show{display:block}
+  @media(max-width:720px){.q-head{flex-direction:column}.q-card{padding:20px 16px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="kicker">Interactive Practice · Week 10</div>
+    <h1>填空练习：把 starter 变成 demo</h1>
+    <p>每个代码段落中的黄色输入框就是<strong>需要填写的地方</strong>。填完后点击「检查答案」：全部正确时，代码块外部的状态块会显示绿色的 <strong>✓ Correct</strong>。</p>
+    <p>需要提示时点「查看老师答案」；也可以点「把答案填入上面」直接对照。</p>
+    <p><a href="index.html">← 返回完整教程 index.html</a></p>
+    <div class="progress-wrap"><div id="bar"></div></div>
+    <div class="progress-text" id="progressText">已完成 0 / 0 题</div>
+  </div>
+</header>
+
+<div class="toolbar">
+  <button class="primary" id="checkAll">检查全部</button>
+  <button class="ghost" id="showAll">展开全部答案</button>
+  <button class="danger" id="resetAll">清空所有填写</button>
+</div>
+
+<nav class="jump" id="jump"></nav>
+
+<main>
+  <div class="done" id="done">🎉 全部题目都答对了！你已经掌握了从 week10_starter 到 week10_demo 的关键改动。</div>
+  <div id="questions"></div>
+</main>
+
+<script>
+const questions = [
+  {
+    part:"A · CH29",
+    title:"composer.json：注册命名空间与 Twig 依赖",
+    file:"week10_demo/CH29/composer.json",
+    hint:"讲义 p5：Recreate composer.json，并把 source files 加进 composer.json。第一空是 PSR-4 映射，第二空是 Twig 依赖。",
+    template:`{
+    "autoload":{
+        "psr-4":{
+            ~~~0~~~
+        }
+    },
+    "require": {
+        ~~~1~~~
+    }
+}`,
+    answers:[['"CSIS3280\\\\":"src"','"CSIS3280\\":"src"'],'"twig/twig": "^3.31"']
+  },
+  {
+    part:"A · CH29",
+    title:"数据库名改成自己的",
+    file:"week10_demo/CH29/db/create_database.php",
+    hint:"starter 里是 demo1，老师把它改成了 week10_abcXXX（另外两个文件 src/Database.php 和 db/modiy_db_user.php 也同样改）。",
+    template:`define('DB_NAME', ~~~0~~~);`,
+    answers:[['week10_abcXXX',"'week10_abcXXX'"]]
+  },
+  {
+    part:"A · CH29",
+    title:"补上上一周漏掉的 UserController",
+    file:"week10_demo/CH29/src/Application.php",
+    hint:"讲义 p6：We did not set the UserController in the Application.php。需要声明属性，并在构造函数里实例化。",
+    template:`private DefaultController $defaultController;
+private ProductController $productController;
+~~~0~~~
+
+public function __construct()
+{
+    $this->defaultController = new DefaultController();
+    $this->productController = new ProductController();
+    ~~~1~~~
+}`,
+    answers:['private UserController $userController;','$this->userController = new UserController();']
+  },
+  {
+    part:"A · CH29",
+    title:"修复 logout 跳转的拼写错误",
+    file:"week10_demo/CH29/src/Application.php",
+    hint:"starter 写的是 Locatin，导致退出后不会跳转。填正确的 HTTP header 名。",
+    template:`case 'logout':
+    unset($_SESSION['username']);
+    session_destroy();
+    $location ="/";
+    header("~~~0~~~: $location");
+    break;`,
+    answers:['Location']
+  },
+  {
+    part:"A · CH29",
+    title:"create 动作加登录保护",
+    file:"week10_demo/CH29/src/Application.php",
+    hint:"讲义 p14：front controller action to be protected by valid session。未登录就跳回首页。",
+    template:`case 'create':
+    ~~~0~~~
+        ~~~1~~~
+        $this->productController->create($formData);
+    }else{
+        $location ="/";
+        ~~~2~~~
+    }
+    break;`,
+    answers:['if(!empty($username)){','$formData = [];','header("Location: $location");']
+  },
+  {
+    part:"A · CH29",
+    title:"processCreate 接上表单验证",
+    file:"week10_demo/CH29/src/Application.php",
+    hint:"讲义 p8–p11：调用 entity 里的 validate()，用一个数组携带 error 和表单旧值；验证失败时回到 create 表单。",
+    template:`case 'processCreate':
+    if(!empty($username)){
+        $error = ~~~0~~~;
+        $formData = [
+            'error' => $error,
+            'description' => filter_input(INPUT_POST,'description'),
+            'price' => filter_input(INPUT_POST,'price',FILTER_SANITIZE_NUMBER_FLOAT, FILTER_FLAG_ALLOW_FRACTION)
+        ];
+        if($isPostSubmission &amp;&amp; empty($error)){
+            $this->productController->~~~1~~~($formData);
+        }else{
+            $this->productController->~~~2~~~($formData);
+        }
+    }
+    break;`,
+    answers:['Product::validate()','processCreate','create']
+  },
+  {
+    part:"A · CH29",
+    title:"ProductController 改为接收数组",
+    file:"week10_demo/CH29/src/ProductController.php",
+    hint:"讲义 p9–p10：controller 方法签名改为 Array $data，并把数据传给 Twig 和 Repository。",
+    template:`public function ~~~0~~~(Array $data): void
+{
+    $template = 'product/create.html.twig';
+    $args = ~~~1~~~;
+    print $this->twig->render($template, $args);
+}
+
+public function processCreate(Array $data): void
+{
+    $newId = $this->productRepository->insert(~~~2~~~);
+}`,
+    answers:['create','$data','$data']
+  },
+  {
+    part:"A · CH29",
+    title:"ProductRepository::insert 从数组取参数",
+    file:"week10_demo/CH29/src/ProductRepository.php",
+    hint:"讲义 p11：since we are sending $data array，insert 方法也要相应修改。",
+    template:`public function insert(~~~0~~~): int
+{
+    ...
+    $stmt->bindParam(':desc',~~~1~~~);
+    $stmt->bindParam(':price',~~~2~~~);
+}`,
+    answers:['Array $data',"$data['description']","$data['price']"]
+  },
+  {
+    part:"B · Laravel",
+    title:"创建 Laravel 12 项目",
+    file:"讲义 p20 终端截图",
+    hint:"老师先检查 Composer，再在目标目录运行创建项目命令（截图里是 Laravel 12，项目名 onlineStore）。",
+    template:`~~~0~~~`,
+    answers:['composer create-project laravel/laravel:^12.0 onlineStore']
+  },
+  {
+    part:"B · Laravel",
+    title:"routes/web.php：定义两条命名路由",
+    file:"week10_demo/onlineStore/routes/web.php",
+    hint:"讲义 p31：把 URI 连到 HomeController，并用 ->name() 自定义路由名，供 Blade 里的 route() 使用。",
+    template:`// home
+Route::get('/','~~~0~~~@index')->name('home.index');
+Route::get('/about','App\\Http\\Controllers\\HomeController@about')->name('~~~1~~~');`,
+    answers:['App\\Http\\Controllers\\HomeController','home.about']
+  },
+  {
+    part:"B · Laravel",
+    title:"HomeController::index 传数据给首页视图",
+    file:"week10_demo/onlineStore/app/Http/Controllers/HomeController.php",
+    hint:"讲义 p33–p34：先 make:controller，再写 index()，用 $viewData 数组向 home.index 视图传 title。",
+    template:`public function index(){
+    $viewData = [];
+    $viewData['title'] = ~~~0~~~;
+    return view(~~~1~~~)->with('viewData',$viewData);
+}`,
+    answers:["'Home Page - CSIS 3280 Online Store'","'home.index'"]
+  },
+  {
+    part:"B · Laravel",
+    title:"HomeController::about 传四个字段",
+    file:"week10_demo/onlineStore/app/Http/Controllers/HomeController.php",
+    hint:"讲义 p30：better to use a single variable (array)。about 视图会用到 title / subtitle / description / author。",
+    template:`public function about(){
+    $viewData = [];
+    $viewData['title'] = 'About Us Page - CSIS 3280 Online Store';
+    $viewData['subtitle'] = ~~~0~~~;
+    $viewData['description'] = ~~~1~~~;
+    $viewData['author'] = ~~~2~~~;
+    return view('home.about')->with('viewData',$viewData);
+}`,
+    answers:["'About Us'","'This is the about page of our online store demo'","'Bambang Sarif'"]
+  },
+  {
+    part:"B · Laravel",
+    title:"Blade layout：CSS、命名路由、@yield、footer",
+    file:"week10_demo/onlineStore/resources/views/layouts/app.blade.php",
+    hint:"讲义 p26/p28/p32：用 asset() 指向 public/css/app.css，用 route() 生成导航链接，用 @yield 标记注入点并 include footer。",
+    template:`&lt;link href="{{ ~~~0~~~ }}" rel="stylesheet"&gt;
+...
+&lt;a class="navbar-brand" href="{{ ~~~1~~~ }}"&gt;Online Store&lt;/a&gt;
+...
+@yield(~~~2~~~)
+@include(~~~3~~~)`,
+    answers:["asset('/css/app.css')","route('home.index')","'content'","'layouts.footer'"]
+  },
+  {
+    part:"B · Laravel",
+    title:"home/index.blade.php 使用控制器变量",
+    file:"week10_demo/onlineStore/resources/views/home/index.blade.php",
+    hint:"starter 里这一行是空的 @section('title', )，老师把它改成从 $viewData 读取。",
+    template:`@extends('layouts.app')
+@section('title', ~~~0~~~)
+@section('content')
+...
+&lt;img src="{{ asset('/img/game.png') }}" class="img-fluid rounded"&gt;
+@endsection`,
+    answers:["$viewData['title']"]
+  },
+  {
+    part:"B · Laravel",
+    title:"生成控制器与启动服务器的命令",
+    file:"讲义 p33 / p35 终端截图",
+    hint:"讲义原文：Create app/Http/Controllers/HomeController.php，然后 Run php artisan serve。",
+    template:`~~~0~~~
+~~~1~~~`,
+    answers:['php artisan make:controller HomeController','php artisan serve']
+  },
+  {
+    part:"B · Laravel · 讲义后续",
+    title:"讲义后面的数据库迁移命令",
+    file:"讲义 p37–p39",
+    hint:"注意：demo 快照里没有 products 迁移，但讲义课堂上做了这两步。第一空创建迁移文件，第二空执行迁移。",
+    template:`~~~0~~~
+~~~1~~~`,
+    answers:['php artisan make:migration create_products_table','php artisan migrate']
+  }
+];
+
+const box = document.getElementById('questions');
+const jump = document.getElementById('jump');
+const bar = document.getElementById('bar');
+const progressText = document.getElementById('progressText');
+const doneBox = document.getElementById('done');
+
+function escapeHtml(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function norm(s){
+  return String(s).trim().replace(/\s+/g,' ').replace(/[“”]/g,'"').replace(/[‘’]/g,"'");
+}
+function primary(q,i){ return Array.isArray(q.answers[i]) ? q.answers[i][0] : q.answers[i]; }
+function isRight(q,i,value){
+  const allowed = Array.isArray(q.answers[i]) ? q.answers[i] : [q.answers[i]];
+  const v = norm(value);
+  return allowed.some(a => norm(a) === v);
+}
+function answerCode(q){
+  return q.template.replace(/~~~(\d+)~~~/g,(m,i)=>'<span class="ans">'+escapeHtml(primary(q,+i))+'</span>');
+}
+
+questions.forEach((q,qi)=>{
+  const card = document.createElement('article');
+  card.className = 'q-card';
+  card.id = 'q'+(qi+1);
+  card.innerHTML = `
+    <div class="q-head">
+      <div>
+        <span class="q-num">${qi+1}</span><h2>${escapeHtml(q.title)}</h2>
+        <p class="q-file">${escapeHtml(q.part)} · ${escapeHtml(q.file)}</p>
+      </div>
+      <span class="q-badge" id="badge-${qi}">○ 待检查</span>
+    </div>
+    <p class="q-hint">${escapeHtml(q.hint)}</p>
+    <div class="code-shell">
+      <div class="code-top"><span>需要填写的代码段落（黄色输入框）</span><button data-act="answer" data-q="${qi}">查看老师答案</button></div>
+      <pre><code>${q.template.replace(/~~~(\d+)~~~/g,(m,i)=>'<input class="blank" data-q="'+qi+'" data-i="'+i+'" autocomplete="off" spellcheck="false" aria-label="第 '+(+i+1)+' 空">')}</code></pre>
+      <div class="check-slot" id="slot-${qi}"><span class="mark">?</span><span class="slot-text">尚未检查</span></div>
+    </div>
+    <div class="answer-box" id="answer-${qi}" hidden>
+      <div class="code-top"><span>老师的正确答案</span><button data-act="fill" data-q="${qi}">把答案填入上面</button></div>
+      <pre><code>${answerCode(q)}</code></pre>
+    </div>
+    <div class="q-actions">
+      <button class="primary" data-act="check" data-q="${qi}">检查答案</button>
+      <button class="ghost" data-act="clear" data-q="${qi}">清空本题</button>
+    </div>
+    <p class="feedback" id="fb-${qi}"></p>
+  `;
+  box.appendChild(card);
+  const a = document.createElement('a');
+  a.href = '#q'+(qi+1);
+  a.textContent = (qi+1) + ' · ' + q.part;
+  jump.appendChild(a);
+});
+
+function inputsOf(qi){ return [...document.querySelectorAll('.blank[data-q="'+qi+'"]')]; }
+
+function checkQuestion(qi){
+  const q = questions[qi];
+  const inputs = inputsOf(qi);
+  const wrong = [];
+  inputs.forEach((inp,idx)=>{
+    const ok = isRight(q,idx,inp.value);
+    inp.classList.toggle('ok',ok);
+    inp.classList.toggle('no',!ok);
+    if(!ok) wrong.push(idx+1);
+  });
+  const badge = document.getElementById('badge-'+qi);
+  const slot = document.getElementById('slot-'+qi);
+  const fb = document.getElementById('fb-'+qi);
+  if(wrong.length===0){
+    badge.className='q-badge right'; badge.textContent='✓ Correct';
+    slot.className='check-slot right';
+    slot.querySelector('.mark').textContent='✓';
+    slot.querySelector('.slot-text').textContent='Correct! 全部填写正确';
+    fb.className='feedback right'; fb.textContent='回答正确。';
+  }else{
+    badge.className='q-badge wrong'; badge.textContent='✗ 还不对';
+    slot.className='check-slot wrong';
+    slot.querySelector('.mark').textContent='✗';
+    slot.querySelector('.slot-text').textContent='第 '+wrong.join('、')+' 空需要修改';
+    fb.className='feedback wrong'; fb.textContent='第 '+wrong.join('、')+' 空与老师答案不一致。可以点「查看老师答案」对照。';
+  }
+  updateProgress();
+}
+
+function clearQuestion(qi){
+  inputsOf(qi).forEach(inp=>{ inp.value=''; inp.classList.remove('ok','no'); });
+  const badge=document.getElementById('badge-'+qi);
+  badge.className='q-badge'; badge.textContent='○ 待检查';
+  const slot=document.getElementById('slot-'+qi);
+  slot.className='check-slot';
+  slot.querySelector('.mark').textContent='?';
+  slot.querySelector('.slot-text').textContent='尚未检查';
+  const fb=document.getElementById('fb-'+qi);
+  fb.className='feedback'; fb.textContent='';
+  updateProgress();
+}
+
+function updateProgress(){
+  let correct=0;
+  questions.forEach((q,qi)=>{
+    if(inputsOf(qi).every((inp,i)=>inp.value.trim()!=='' && isRight(q,i,inp.value))) correct++;
+  });
+  bar.style.width = (correct/questions.length*100)+'%';
+  progressText.textContent = '已完成 '+correct+' / '+questions.length+' 题';
+  doneBox.classList.toggle('show', correct===questions.length);
+}
+
+box.addEventListener('click', e=>{
+  const btn = e.target.closest('button[data-act]');
+  if(!btn) return;
+  const qi = +btn.dataset.q;
+  const act = btn.dataset.act;
+  if(act==='check') checkQuestion(qi);
+  if(act==='clear') clearQuestion(qi);
+  if(act==='answer'){
+    const a = document.getElementById('answer-'+qi);
+    a.hidden = !a.hidden;
+    btn.textContent = a.hidden ? '查看老师答案' : '收起答案';
+  }
+  if(act==='fill'){
+    inputsOf(qi).forEach((inp,i)=>{ inp.value = primary(questions[qi],i); });
+    checkQuestion(qi);
+  }
+});
+
+document.getElementById('checkAll').addEventListener('click',()=>questions.forEach((_,i)=>checkQuestion(i)));
+document.getElementById('resetAll').addEventListener('click',()=>questions.forEach((_,i)=>clearQuestion(i)));
+document.getElementById('showAll').addEventListener('click',()=>{
+  const boxes=[...document.querySelectorAll('.answer-box')];
+  const shouldOpen = boxes.some(b=>b.hidden);
+  boxes.forEach(b=>b.hidden=!shouldOpen);
+  document.querySelectorAll('button[data-act="answer"]').forEach(b=>b.textContent=shouldOpen?'收起答案':'查看老师答案');
+});
+
+updateProgress();
+</script>
+</body>
+</html>
